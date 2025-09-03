@@ -1,0 +1,17 @@
+<ul class="space-y-2">
+  <li *ngFor="let task of tasks" (click)="select(task.id)"
+      class="group flex items-center justify-between px-4 py-3 rounded-xl border border-slate-700/60 bg-slate-800/60 hover:bg-slate-700/60 cursor-pointer transition relative overflow-hidden">
+    <div class="flex items-center gap-3">
+      <input type="checkbox" [checked]="task.completed" (click)="$event.stopPropagation()" (change)="taskToggled.emit(task.id)"
+             class="h-5 w-5 rounded border-slate-600 bg-slate-900/60 text-indigo-500 focus:ring-indigo-500" />
+      <span class="text-sm font-medium" [class.line-through]="task.completed" [class.text-slate-400]="task.completed">{{ task.title }}</span>
+    </div>
+    <div class="flex items-center gap-3 opacity-0 group-hover:opacity-100 transition">
+      <button (click)="$event.stopPropagation(); taskDeleted.emit(task.id)" class="text-rose-400 hover:text-rose-300 text-sm">Delete</button>
+    </div>
+    <span *ngIf="task.completed" class="absolute right-3 top-2 text-[10px] tracking-wide px-2 py-0.5 rounded-full bg-emerald-600/30 text-emerald-300">DONE</span>
+  </li>
+  <li *ngIf="!tasks.length" class="text-center py-10 text-slate-500 text-sm border border-dashed border-slate-600 rounded-xl">
+    No tasks yet. Add one above.
+  </li>
+</ul>
